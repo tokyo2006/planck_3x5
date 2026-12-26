@@ -2,15 +2,26 @@
 #include <behaviors/on_io.dtsi> // for on behavior
 #include <behaviors/off_io.dtsi> // for off behavior
 #include <behaviors.dtsi>
+#include <behaviors/runtime-sensor-rotate.dtsi>
 #include <dt-bindings/zmk/keys.h>
 
-// / {
-//     chosen {
-//         zmk,physical-layout = &matrix_physical_layout;
-//     };
-// };
-
 / {
+    behaviors {
+        rsr_vol: rsr_vol {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp C_VOL_UP>;
+            ccw-binding = <&kp C_VOL_DN>;
+        };
+
+        rsr_trans: rsr_trans {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <0>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -28,7 +39,7 @@
 &kp LSHFT  &kp LGUI  &kp DEL  &mo 1  &kp ENTER      &kp BACKSPACE  &mo 2  &kp RALT   &kp RCTRL  &kp LGUI
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
         layer_1 {
@@ -38,6 +49,8 @@
 &trans  &kp N1  &kp N2  &kp N3  &kp DOT          &kp SPACE  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans           &trans     &trans  &trans  &trans  &trans
             >;
+
+            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
         layer_2 {
@@ -47,6 +60,8 @@
 &trans  &kp F1  &kp F2  &kp F3  &trans      &trans       &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans      &trans       &trans  &trans  &trans  &trans
             >;
+
+            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
         layer_3 {
@@ -56,6 +71,8 @@
 &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans
             >;
+
+            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
         layer_4 {
@@ -65,6 +82,8 @@
 &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans
             >;
+
+            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
     };
 };
